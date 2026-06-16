@@ -1,0 +1,81 @@
+### Registrar usuario normal
+POST http://localhost:8080/api/sessions/register
+Content-Type: application/json
+
+{
+  "first_name": "Eithan",
+  "last_name": "Skliarsky",
+  "email": "eithan@test.com",
+  "age": 21,
+  "password": "123456",
+  "role": "user"
+}
+
+### Registrar admin
+POST http://localhost:8080/api/sessions/register
+Content-Type: application/json
+
+{
+  "first_name": "Admin",
+  "last_name": "Coder",
+  "email": "admin@test.com",
+  "age": 30,
+  "password": "123456",
+  "role": "admin"
+}
+
+### Login
+POST http://localhost:8080/api/sessions/login
+Content-Type: application/json
+
+{
+  "email": "admin@test.com",
+  "password": "123456"
+}
+
+### Current
+GET http://localhost:8080/api/sessions/current
+Authorization: Bearer PEGAR_TOKEN_ACA
+
+### Crear producto - solo admin
+POST http://localhost:8080/api/products
+Authorization: Bearer PEGAR_TOKEN_ADMIN
+Content-Type: application/json
+
+{
+  "title": "Remera deportiva",
+  "description": "Remera para entrenamiento",
+  "code": "REM001",
+  "price": 15000,
+  "stock": 20,
+  "category": "indumentaria",
+  "thumbnails": []
+}
+
+### Listar productos
+GET http://localhost:8080/api/products
+
+### Agregar producto al carrito - solo user
+POST http://localhost:8080/api/carts/CART_ID/products/PRODUCT_ID
+Authorization: Bearer PEGAR_TOKEN_USER
+
+### Comprar carrito
+POST http://localhost:8080/api/carts/CART_ID/purchase
+Authorization: Bearer PEGAR_TOKEN_USER
+
+### Forgot password
+POST http://localhost:8080/api/sessions/forgot-password
+Content-Type: application/json
+
+{
+  "email": "eithan@test.com"
+}
+
+### Reset password
+POST http://localhost:8080/api/sessions/reset-password
+Content-Type: application/json
+
+{
+  "token": "PEGAR_TOKEN_DEL_MAIL",
+  "newPassword": "nueva123456"
+}

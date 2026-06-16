@@ -1,0 +1,38 @@
+{
+  "name": "proyecto-final-backend-ecommerce",
+  "version": "1.0.0",
+  "description": "Entrega Final Backend - Ecommerce con DAO, Repository, DTO, roles, JWT, mailing, password recovery y purchase con ticket.",
+  "type": "module",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js"
+  },
+  "keywords": [
+    "express",
+    "mongoose",
+    "passport",
+    "jwt",
+    "repository",
+    "dao",
+    "dto",
+    "ecommerce"
+  ],
+  "author": "Eithan Skliarsky",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "nodemailer": "^6.10.0",
+    "passport": "^0.7.0",
+    "passport-jwt": "^4.0.1",
+    "uuid": "^11.0.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
